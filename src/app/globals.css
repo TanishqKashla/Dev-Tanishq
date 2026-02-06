@@ -16,20 +16,16 @@
   font-style: normal;
 }
 
-:root {
-  --background: #252325;
-  --foreground: #ffffff;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #252325;
-    --foreground: #ffffff;
-  }
+:root {
+  --background: #f6f6f6;
+  --foreground: #161616;
+  --accent: #FF532D;
 }
 
 *{
   cursor: none;
+  line-height: 1;
   
 }
 
@@ -39,11 +35,6 @@ body {
   font-family: 'Nohemi', Arial, Helvetica, sans-serif;
 }
 
-.heading{
-  font-size: 70px;
-  font-weight: bold;
-}
-
-.lightgray{
-  color: #C3C3C3;
+@layer components {
+ 
 }

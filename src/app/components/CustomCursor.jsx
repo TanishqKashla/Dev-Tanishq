@@ -22,35 +22,26 @@ const CustomCursor = () => {
     }, [mouseX, mouseY])
 
     useEffect(() => {
-        // 🔑 Give Next.js time to render the new route content
-        const timer = setTimeout(() => {
-            const elements = document.querySelectorAll("[data-cursor]")
-
-            const handleEnter = (e) => {
-                const scaleValue = parseFloat(e.currentTarget.getAttribute("data-cursor")) || 1.5
+        const handleMouseOver = (e) => {
+            const target = e.target.closest("[data-cursor]")
+            if (target) {
+                const scaleValue = parseFloat(target.getAttribute("data-cursor")) || 1.5
                 setCursorScale(scaleValue)
+            } else {
+                setCursorScale(1)
             }
-            const handleLeave = () => setCursorScale(1)
+        }
 
-            elements.forEach((el) => {
-                el.addEventListener("mouseenter", handleEnter)
-                el.addEventListener("mouseleave", handleLeave)
-            })
+        window.addEventListener("mouseover", handleMouseOver)
 
-            return () => {
-                elements.forEach((el) => {
-                    el.removeEventListener("mouseenter", handleEnter)
-                    el.removeEventListener("mouseleave", handleLeave)
-                })
-            }
-        }, 50) // small delay (~1 frame)
-
-        return () => clearTimeout(timer)
-    }, [pathname]) // runs on every route change
+        return () => {
+            window.removeEventListener("mouseover", handleMouseOver)
+        }
+    }, [])
 
     return (
         <motion.div
-            className="fixed top-0 left-0 w-6 h-6 rounded-full bg-white pointer-events-none z-[9999] mix-blend-difference"
+            className="fixed top-0 left-0 w-6 h-6 rounded-full bg-[#50fc00] pointer-events-none z-[9999] mix-blend-difference"
             style={{
                 x: mouseX,
                 y: mouseY,

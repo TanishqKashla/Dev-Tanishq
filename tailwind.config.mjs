@@ -8,11 +8,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['var(--font-neue-haas)', 'sans-serif'],
         roboto: ['Roboto', 'sans-serif'],
       },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        accent: "#A81DCE",
+        secondary: "#8a8b84",
       },
     },
   },

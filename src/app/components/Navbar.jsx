@@ -1,36 +1,51 @@
 'use client'
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
+import Image from 'next/image'
+import Button from './Button'
 
-const Navbar = ({ projectsRef, skillsRef, creativeRef }) => {
+const Navbar = () => {
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollYRef = useRef(0);
 
-    const handleClick = (url) => {
-        window.open(url, '_blank', 'noopener,noreferrer');
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollYRef.current) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+      lastScrollYRef.current = currentScrollY;
     };
 
-    const redirectTo = (url) => {
-        window.location.href = url;
-    }
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
+  return (
+    <div className={`fixed w-[80vw] mx-auto left-0 right-0 bg-white/65   border-2 border-[#e3e3e3] shadow-lg backdrop-blur-lg rounded-full z-50 p-2 pl-8 transition-all duration-300 ${isVisible ? 'top-5 translate-y-0' : '-top-20 -translate-y-full'}`}>
+      
+      <div className='flex justify-between items-center'>
 
-    return (
-        <div className='fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-full'>
-
-            <div className='md:px-4  gap-3 flex justify-center'>
-                <div className='bg-[#444444] rounded-2xl flex justify-center items-center p-3 px-4'>
-                    <div className='flex gap-3 md:gap-9'>
-                        <img data-cursor="2" src="/iconssvg/Home.svg" alt="Home" className='' onClick={() => redirectTo('/')} />
-                        <img data-cursor="2" src="/iconssvg/Code.svg" alt="Projects" className='' onClick={() => redirectTo('/projects')} />
-                        <img data-cursor="2" src="/iconssvg/Wrench.svg" alt="Skills" className='' onClick={() => redirectTo('/skills')} />
-                        <img data-cursor="2" src="/iconssvg/Palette.svg" alt="Creative" className='' onClick={() => redirectTo('/creative')} />
-                    </div>
-                </div>
-                <div data-cursor="3" className='flex bg-[#336FAC]  gap-2 md:gap-4 items-center justify-center p-2 md:p-3 md:px-4 rounded-2xl cursor-pointer' onClick={() => handleClick('mailto:tanishqkashla11@gmail.com')}>
-                    <img src="/iconssvg/Luggage.svg" alt="Contact" style={{ height: '28px' }} />
-                    <p>Hire Me !</p>
-                </div>
-            </div>
+        <div>
+          <Image src="/logo.svg" alt="logo" width={44} height={44} />
         </div>
-    )
+
+        <div>
+          <ul className='flex gap-8'>
+            <li>Home</li>
+            <li>About</li>
+            <li>Projects</li>
+            <li>Testimonials </li>
+          </ul>
+        </div>
+
+        <Button style='primary' src="about-me">
+          Contact Me
+        </Button>
+      </div>
+    </div>
+  )
 }
 
 export default Navbar

@@ -1,11 +1,9 @@
 'use client'
 import React, { useEffect } from 'react'
-import Navbar from './components/Navbar'
-import ProfileCard from './components/ProfileCard'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import Footer from './components/Footer'
 import Lenis from 'lenis'
 import CustomCursor from './components/CustomCursor'
+import Navbar from './components/Navbar'
 
 
 const ClientLayout = ({ children }) => {
@@ -31,20 +29,14 @@ const ClientLayout = ({ children }) => {
             <span className='hidden lg:block'>
                 <CustomCursor />
             </span>
+
             <Navbar />
-            <div className="px-5 mt-24 md:px-0 md:w-[1060px]">
-                <div className="hidden md:block">
 
-                    <ProfileCard />
-                </div>
-                <div className="md:ml-[380px]">
 
-                    {children}
+            {children}
 
-                    <SpeedInsights />
-                    <Footer />
-                </div>
-            </div>
+            <SpeedInsights />
+
         </>
     )
 }

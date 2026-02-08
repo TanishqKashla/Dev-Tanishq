@@ -18,15 +18,16 @@
 
 
 :root {
-  --background: #f6f6f6;
+  --background: #ededed;
   --foreground: #161616;
   --accent: #FF532D;
+  --secondary: #72726e;
 }
 
-*{
+* {
   cursor: none;
   line-height: 1;
-  
+
 }
 
 body {
@@ -35,6 +36,32 @@ body {
   font-family: 'Nohemi', Arial, Helvetica, sans-serif;
 }
 
-@layer components {
- 
+@layer components {}
+
+.no-select {
+  -webkit-touch-callout: none;
+  /* iOS Safari */
+  -webkit-user-select: none;
+  /* Safari, Chrome, Opera, Android */
+  -khtml-user-select: none;
+  /* Konqueror HTML */
+  -moz-user-select: none;
+  /* Firefox */
+  -ms-user-select: none;
+  /* Internet Explorer/Edge */
+  user-select: none;
+  /* Standard syntax */
+}
+
+/* ============= MINIMAL SCROLL REVEAL ANIMATION =============== */
+.animate-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+.animate-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
 }
